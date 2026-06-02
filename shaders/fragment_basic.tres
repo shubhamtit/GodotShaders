@@ -1,0 +1,29 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c2cftjgoj4tb0"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_xopdd"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVec2Constant" id="VisualShaderNodeVec2Constant_ffdsj"]
+constant = Vector2(0.5, 0.5)
+
+[sub_resource type="VisualShaderNodeVectorDistance" id="VisualShaderNodeVectorDistance_3gnbo"]
+output_port_for_preview = 0
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_nlffv"]
+default_input_values = [0, 0.5, 1, 0.45]
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(1200, 200)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_xopdd")
+nodes/fragment/2/position = Vector2(60, 440)
+nodes/fragment/3/node = SubResource("VisualShaderNodeVec2Constant_ffdsj")
+nodes/fragment/3/position = Vector2(40, 200)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorDistance_3gnbo")
+nodes/fragment/4/position = Vector2(540, 240)
+nodes/fragment/5/node = SubResource("VisualShaderNodeStep_nlffv")
+nodes/fragment/5/position = Vector2(880, 320)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 2, 0, 4, 1, 5, 0, 0, 1, 4, 0, 5, 0)

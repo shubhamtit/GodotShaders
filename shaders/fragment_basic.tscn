@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://beyqdmc8287dq"]
+
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="1_d0nmo"]
+[ext_resource type="Shader" uid="uid://c2cftjgoj4tb0" path="res://shaders/fragment_basic.tres" id="1_r1qo0"]
+[ext_resource type="Shader" uid="uid://dit0wo82t8ock" path="res://shaders/colorshader.tres" id="3_02glf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_02glf"]
+shader = ExtResource("1_r1qo0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5jt2"]
+shader = ExtResource("3_02glf")
+
+[node name="LearnigShader" type="Node2D" unique_id=360327742]
+
+[node name="CircleShader" type="Sprite2D" parent="." unique_id=1082269755]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_02glf")
+texture = ExtResource("1_d0nmo")
+
+[node name="Camera2D" type="Camera2D" parent="CircleShader" unique_id=1705280131]
+zoom = Vector2(3, 3)
+
+[node name="ColorShader" type="Sprite2D" parent="." unique_id=438095729]
+material = SubResource("ShaderMaterial_n5jt2")
+texture = ExtResource("1_d0nmo")
+
+[node name="Camera2D" type="Camera2D" parent="ColorShader" unique_id=1412559524]
+zoom = Vector2(4, 4)
