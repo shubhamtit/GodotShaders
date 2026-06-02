@@ -1,5 +1,27 @@
 [gd_resource type="VisualShader" format=3 uid="uid://dit0wo82t8ock"]
 
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_iocnn"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1ln2c"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_xc6w3"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_iocnn"]
+operator = 7
+
 [resource]
 mode = 1
 flags/light_only = false
+nodes/fragment/0/position = Vector2(620, 140)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_iocnn")
+nodes/fragment/2/position = Vector2(-440, 100)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_1ln2c")
+nodes/fragment/3/position = Vector2(-440, 440)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorCompose_xc6w3")
+nodes/fragment/4/position = Vector2(280, 100)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatOp_iocnn")
+nodes/fragment/5/position = Vector2(-40, 340)
+nodes/fragment/connections = PackedInt32Array(4, 0, 0, 0, 2, 1, 4, 0, 2, 2, 4, 1, 2, 3, 5, 0, 3, 0, 5, 1, 5, 0, 4, 2)

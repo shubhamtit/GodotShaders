@@ -3,12 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="1_d0nmo"]
 [ext_resource type="Shader" uid="uid://c2cftjgoj4tb0" path="res://shaders/fragment_basic.tres" id="1_r1qo0"]
 [ext_resource type="Shader" uid="uid://dit0wo82t8ock" path="res://shaders/colorshader.tres" id="3_02glf"]
+[ext_resource type="Shader" uid="uid://emxiy4j40oei" path="res://shaders/texture_shader.tres" id="4_n5jt2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_02glf"]
 shader = ExtResource("1_r1qo0")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n5jt2"]
 shader = ExtResource("3_02glf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r65b6"]
+shader = ExtResource("4_n5jt2")
 
 [node name="LearnigShader" type="Node2D" unique_id=360327742]
 
@@ -22,8 +26,16 @@ texture = ExtResource("1_d0nmo")
 zoom = Vector2(3, 3)
 
 [node name="ColorShader" type="Sprite2D" parent="." unique_id=438095729]
+visible = false
 material = SubResource("ShaderMaterial_n5jt2")
 texture = ExtResource("1_d0nmo")
 
 [node name="Camera2D" type="Camera2D" parent="ColorShader" unique_id=1412559524]
+zoom = Vector2(4, 4)
+
+[node name="Texture" type="Sprite2D" parent="." unique_id=1797890071]
+material = SubResource("ShaderMaterial_r65b6")
+texture = ExtResource("1_d0nmo")
+
+[node name="Camera2D" type="Camera2D" parent="Texture" unique_id=615773142]
 zoom = Vector2(4, 4)
