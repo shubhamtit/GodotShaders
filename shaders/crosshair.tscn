@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ccr36p4mqxxln"]
+
+[ext_resource type="Shader" uid="uid://cfkkkwuer83de" path="res://shaders/crosshair.gdshader" id="1_42hff"]
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="2_68rg7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8njly"]
+shader = ExtResource("1_42hff")
+shader_parameter/center_size = 0.4910000233225
+shader_parameter/circle_width = 0.026000001235
+shader_parameter/circle_distance = 0.31200001482
+shader_parameter/crosshair_distance = 0.270000012825
+shader_parameter/crosshair_length = 0.7670000364325
+shader_parameter/crosshair_width = 0.7130000338675
+
+[node name="Crosshair" type="Node2D" unique_id=1888372479]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1180395827]
+material = SubResource("ShaderMaterial_8njly")
+texture = ExtResource("2_68rg7")

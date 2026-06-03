@@ -22,18 +22,41 @@ texture = SubResource("NoiseTexture2D_2uyu2")
 
 [sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_hlmjp"]
 output_port_for_preview = 0
-default_input_values = [0, 0.5, 1, 0.5]
+default_input_values = [0, 0.5, 1, 0.35]
+
+[sub_resource type="Gradient" id="Gradient_saph6"]
+offsets = PackedFloat32Array(0.50318474, 1)
+colors = PackedColorArray(0.98088366, 0.13195139, 5.7756904e-07, 1, 1, 0.3372549, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2uyu2"]
+gradient = SubResource("Gradient_saph6")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_hlmjp"]
+texture = SubResource("GradientTexture2D_2uyu2")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_8frvf"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_h7ibs"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
 
 [resource]
 mode = 1
 flags/light_only = false
-nodes/fragment/0/position = Vector2(1360, 160)
+nodes/fragment/0/position = Vector2(2060, -80)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_2uyu2")
-nodes/fragment/2/position = Vector2(80, 340)
+nodes/fragment/2/position = Vector2(520, 440)
 nodes/fragment/3/node = SubResource("VisualShaderNodeFloatFunc_y15wu")
 nodes/fragment/3/position = Vector2(1100, 480)
 nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_y15wu")
-nodes/fragment/4/position = Vector2(400, 120)
+nodes/fragment/4/position = Vector2(200, -100)
 nodes/fragment/5/node = SubResource("VisualShaderNodeStep_hlmjp")
-nodes/fragment/5/position = Vector2(810.8643, 175.01453)
-nodes/fragment/connections = PackedInt32Array(3, 0, 0, 1, 2, 0, 3, 0, 5, 0, 0, 0, 4, 0, 5, 0)
+nodes/fragment/5/position = Vector2(740, 40)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_hlmjp")
+nodes/fragment/6/position = Vector2(960, -300)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_8frvf")
+nodes/fragment/7/position = Vector2(920, -420)
+nodes/fragment/8/node = SubResource("VisualShaderNodeMix_h7ibs")
+nodes/fragment/8/position = Vector2(1500, -320)
+nodes/fragment/connections = PackedInt32Array(3, 0, 0, 1, 2, 0, 3, 0, 4, 0, 5, 0, 8, 0, 0, 0, 5, 0, 8, 2, 7, 0, 8, 0, 6, 0, 8, 1)

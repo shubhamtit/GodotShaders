@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bkyfsdmlivq05"]
+
+[ext_resource type="Shader" uid="uid://drvf5u1en2xf5" path="res://shaders/vartexshader.tres" id="1_jqhbc"]
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="1_m1tvc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_67bbx"]
+shader = ExtResource("1_jqhbc")
+
+[node name="vartexshader" type="Node2D" unique_id=1517194284]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=691073115]
+material = SubResource("ShaderMaterial_67bbx")
+texture = ExtResource("1_m1tvc")
+
+[node name="Camera2D" type="Camera2D" parent="Sprite2D" unique_id=54447118]
+zoom = Vector2(4, 4)

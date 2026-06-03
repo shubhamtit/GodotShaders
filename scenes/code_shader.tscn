@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cl3k6n4tprn2m"]
+
+[ext_resource type="Shader" uid="uid://ccp7jmjir0xxa" path="res://scenes/code_shader.gdshader" id="1_ak5gs"]
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="1_bqqim"]
+[ext_resource type="Shader" uid="uid://wu0sa7o4348d" path="res://scenes/defination_shader.gdshader" id="3_we8ck"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_we8ck"]
+shader = ExtResource("1_ak5gs")
+shader_parameter/progress = 0.4210000199975
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_77fum"]
+shader = ExtResource("3_we8ck")
+
+[node name="CodeShader" type="Node2D" unique_id=1020512792]
+
+[node name="ex1" type="Sprite2D" parent="." unique_id=63936150]
+visible = false
+material = SubResource("ShaderMaterial_we8ck")
+texture = ExtResource("1_bqqim")
+
+[node name="defination" type="Sprite2D" parent="." unique_id=196335108]
+material = SubResource("ShaderMaterial_77fum")
+texture = ExtResource("1_bqqim")

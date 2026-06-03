@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://u6vg2cc6a7lr"]
+
+[ext_resource type="Shader" uid="uid://bp0mvxww0s74l" path="res://shaders/shaders_2.gdshader" id="1_7mmxv"]
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="1_7sg5s"]
+[ext_resource type="Shader" uid="uid://sjpkhaauclk1" path="res://shaders/shadersuv.gdshader" id="3_ygxch"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygxch"]
+shader = ExtResource("1_7mmxv")
+shader_parameter/offset = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vojph"]
+shader = ExtResource("3_ygxch")
+shader_parameter/damage_color = Color(1, 1, 1, 1)
+shader_parameter/zoom = 0.975
+shader_parameter/offset = Vector2(0, 0)
+
+[node name="shaders2" type="Node2D" unique_id=378439775]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=947339519]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_ygxch")
+texture = ExtResource("1_7sg5s")
+
+[node name="uv" type="Sprite2D" parent="." unique_id=2056403298]
+material = SubResource("ShaderMaterial_vojph")
+instance_shader_parameters/see_uv = false
+texture = ExtResource("1_7sg5s")
+
+[node name="uv2" type="Sprite2D" parent="." unique_id=306985322]
+material = SubResource("ShaderMaterial_vojph")
+instance_shader_parameters/see_uv = true
+position = Vector2(-198, 0)
+texture = ExtResource("1_7sg5s")

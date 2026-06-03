@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://clrtkgefk3bg2"]
+
+[ext_resource type="Shader" uid="uid://blqcxg6h4m3gg" path="res://shaders/variables.tres" id="1_fsarj"]
+[ext_resource type="Texture2D" uid="uid://xageaxkh5k1g" path="res://icon.svg" id="2_epw1l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3omfa"]
+shader = ExtResource("1_fsarj")
+
+[node name="variables" type="Node2D" unique_id=2111447041]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959890956]
+material = SubResource("ShaderMaterial_3omfa")
+texture = ExtResource("2_epw1l")
